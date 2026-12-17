@@ -10,6 +10,7 @@ var jumpscare = 0
 #TODO finish skeleton behind detection system
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$skeleton_number/text.hide()
 	$camera/dead_screen.hide()
 	$camera.position.y = -3000
 	$chasseskeleton.hide()
@@ -94,6 +95,9 @@ func _process(delta: float) -> void:
 		chasse_skeleton()
 		
 	$camera.move_and_slide()
+	if skeletons_found == 3:
+		$wall.hide()
+		$wall.global_position.y = -7000
 
 
 func hiding_spot_detection(player, show: bool):
@@ -226,3 +230,18 @@ func _on_start_pressed() -> void:
 
 func _on_button_pressed() -> void:
 	get_tree().reload_current_scene()
+
+
+
+func _on_skeleton_number_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player") && skeletons_found < 3:
+		$skeleton_number/text.show()
+		if skeletons_found < 2:
+			$skeleton_number/text.text = "Their are still " + str(3 - skeletons_found) + " skeletons hiding"
+		else:
+			$skeleton_number/text.text = "Their is still " + str( 3 - skeletons_found) + " skeleton hiding"
+
+
+func _on_skeleton_number_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		$skeleton_number/text.hide()
