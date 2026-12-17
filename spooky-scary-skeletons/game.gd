@@ -10,6 +10,7 @@ var jumpscare = 0
 #TODO finish skeleton behind detection system
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$camera/dead_screen.hide()
 	$camera.position.y = -3000
 	$chasseskeleton.hide()
 	$chasseskeleton.global_position.x = -800
@@ -65,7 +66,7 @@ func _process(delta: float) -> void:
 				skeletons_found += 1
 				
 			elif skeletons_found == 2:
-				skeleton.position.x = -800
+				skeleton.position.x = -1500
 				$Mainmusic.stop()
 				$camera.move_and_slide()
 				await  get_tree().create_timer(0.5).timeout
@@ -76,7 +77,8 @@ func _process(delta: float) -> void:
 				skeletons_found += 1
 				getting_chased = true
 				$chasseskeleton.show()
-				$chasseskeleton.global_position.x = -300
+				$chasseskeleton.global_position.x = -700
+				get_tree().paused = true
 		
 		else:
 				$player/noskel.show()
@@ -196,8 +198,11 @@ func _on_jumpscarsound_finished() -> void:
 		$"Chass music".play()
 		$camera/Jumpscare.hide()
 		jumpscare += 1
+		get_tree().paused = false
 	else:
-		get_tree().quit()
+		$camera/dead_screen.show()
+		get_tree().paused = true
+		
 
 
 func _on_chasseskeleton_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
@@ -217,3 +222,7 @@ func _on_sign_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: 
 func _on_start_pressed() -> void:
 	$camera.position.y = 0 
 	get_tree().paused = false
+
+
+func _on_button_pressed() -> void:
+	get_tree().reload_current_scene()

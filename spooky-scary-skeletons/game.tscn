@@ -17,6 +17,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6y1"]
 size = Vector2(1150, 647)
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_lc2xo"]
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
 texture = ExtResource("1_80nbo")
 0:0/0 = 0
@@ -124,6 +126,35 @@ texture_filter = 1
 position = Vector2(1.9999924, 1.3333321)
 scale = Vector2(6.6562495, 7.25)
 texture = ExtResource("3_lc2xo")
+
+[node name="dead_screen" type="Node2D" parent="camera" unique_id=1219342948]
+
+[node name="Sprite2D" type="Sprite2D" parent="camera/dead_screen" unique_id=1484091776]
+modulate = Color(0.36157545, 0.36157548, 0.36157548, 1)
+z_index = 13
+position = Vector2(-0.6666641, 6.4999886)
+scale = Vector2(438.6667, 252.99998)
+texture = SubResource("CanvasTexture_lc2xo")
+
+[node name="Label" type="Label" parent="camera/dead_screen" unique_id=1914248725]
+z_index = 18
+texture_filter = 1
+offset_left = -54.000008
+offset_top = -90.33334
+offset_right = 96.99999
+offset_bottom = -40.333344
+theme_override_fonts/font = ExtResource("4_fc0e3")
+theme_override_font_sizes/font_size = 36
+text = "You died"
+
+[node name="Button" type="Button" parent="camera/dead_screen" unique_id=254467021]
+process_mode = 2
+z_index = 24
+offset_left = -73.00001
+offset_top = 51.666668
+offset_right = 57.999992
+offset_bottom = 95.66669
+text = "Retry"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1112035211]
 texture_filter = 1
@@ -335,10 +366,12 @@ stream = ExtResource("8_j5wjh")
 stream = ExtResource("10_iotsf")
 
 [node name="Jumpscarsound" type="AudioStreamPlayer" parent="." unique_id=436054181]
+process_mode = 3
 stream = ExtResource("11_lc2xo")
 volume_db = 7.805
 
 [node name="sign" type="Area2D" parent="." unique_id=1846198143]
+z_index = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="sign" unique_id=1878665442]
 z_index = -16
@@ -391,6 +424,7 @@ theme_override_colors/font_color = Color(3.85046e-07, 0.6422599, 0.22717023, 1)
 theme_override_font_sizes/font_size = 64
 text = "YOU ESCAPED!!! "
 
+[connection signal="pressed" from="camera/dead_screen/Button" to="." method="_on_button_pressed"]
 [connection signal="body_shape_entered" from="tree1" to="." method="_on_area_2d_body_shape_entered"]
 [connection signal="body_shape_exited" from="tree1" to="." method="_on_area_2d_body_shape_exited"]
 [connection signal="body_shape_entered" from="tree2" to="." method="_on_tree_2_body_shape_entered"]
